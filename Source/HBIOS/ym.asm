@@ -91,7 +91,7 @@ YM_DDB:
 		.DB	ERR_NONE		; DEVICE STATUS (HBIOS STATUS)
 		.DW	YM_STR_TAG		; DRIVER TAG STRING PTR
 ;
-YM_STR_TAG	.TEXT	"YM$"
+YM_STR_TAG	.DB	"YM",0
 ;
 ;------------------------------------------------------------------------------
 ; YM2162 Initialization
@@ -101,12 +101,11 @@ YM_STR_TAG	.TEXT	"YM$"
 ;	Return initialization status
 ;------------------------------------------------------------------------------
 ;
-YM_INIT:	CALL	NEWLINE			; ANNOUNCE
-		PRTS("YM:$")
+YM_INIT:	LD	IY,YM_DDB		; POINT TO DDB
+	CALL	DRV_PRTTAG_NL		; ANNOUNCE DEVICE
 ;
-		PRTS(" IO=0x$")
 		LD	A,YMSEL
-		CALL	PRTHEXBYTE
+		CALL	DRV_PRTIO
 ;
 		LD	IY, YM_DDB		; POINTER TO DDB
 		LD	DE, YM_DDB		; DE := DDB PTR
